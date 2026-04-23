@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ToxicVanila | Сервер Minecraft</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Дополнительные стили для страницы привилегий (в случае, если style.css не загрузится) */
+    .privileges-section {
+      scroll-margin-top: 80px;
+    }
+    .price-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .price-card:hover {
+      transform: translateY(-8px);
+    }
+    button.buy-btn {
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      background: #6fbf4c;
+      border: none;
+      font-weight: 700;
+    }
+    button.buy-btn:hover {
+      background: #87d362;
+    }
+  </style>
+</head>
+<body>
+  <div class="noise-bg"></div>
+  <div class="radiation-overlay"></div>
+
+  <header class="header">
+    <div class="container header-flex">
+      <div class="logo">
+        <span class="logo-icon">☢️</span>
+        <span class="logo-text">Toxic<span class="accent">Vanila</span></span>
+      </div>
+      <nav class="nav">
+        <a href="#stalker-call">Зов Сталкера</a>
+        <a href="#bedwars">BedWars</a>
+        <a href="#skywars">SkyWars</a>
+        <a href="#privileges">Привилегии</a>
+        <a href="#connect">Подключение</a>
+      </nav>
+      <div class="server-ip">
+        <span>mc.toxicvanila.ru</span>
+        <button class="copy-ip" id="copyIpBtn" aria-label="Копировать IP">📋</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO секция -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge">⚡ АНОНС ⚡</div>
+        <h1 class="hero-title">ЗОВ <span class="hero-emphasis">СТАЛКЕРА</span></h1>
+        <p class="hero-desc">Уникальный режим в зоне отчуждения. Ищи оружие в руинах, сражайся с другими сталкерами и выживай в Чернобыльской аномальной зоне.</p>
+        <div class="hero-stats">
+          <div class="stat"><span>🔥 1.20.4 - 26.1.2</span> Версия</div>
+          <div class="stat"><span>🎮 24/7</span> Онлайн</div>
+          <div class="stat"><span>⚔️ PvP</span> Реализм</div>
+        </div>
+        <a href="#connect" class="btn btn-primary">Начать игру →</a>
+      </div>
+      <div class="hero-bg-illustration"></div>
+    </section>
+
+    <!-- Режим "Зов Сталкера" -->
+    <section id="stalker-call" class="section mode-section stalker-section">
+      <div class="container">
+        <div class="mode-grid">
+          <div class="mode-info">
+            <div class="mode-tag">★ УНИКАЛЬНЫЙ РЕЖИМ ★</div>
+            <h2>Зов Сталкера</h2>
+            <p class="mode-lead">Чернобыль никогда не был таким опасным. Реалистичный поиск оружия и непредсказуемые столкновения.</p>
+            <div class="feature-list">
+              <div class="feature">🔫 <strong>Оружие в домах</strong> — пистолеты, винтовки, дробовики спрятаны в заброшенных постройках, сараях и подвалах.</div>
+              <div class="feature">☢️ <strong>Динамическая битва</strong> — сражайтесь с другими игроками за попеду выживание.</div>
+            </div>
+            <div class="quote-block">«Каждая хатка может стать твоим последним убежищем — или засадой. Доверяй только стволу.»</div>
+          </div>
+          <div class="mode-preview">
+            <div class="art-card radioactive-card">
+              <div class="art-icon">☠️</div>
+              <div class="art-text">Зона ждёт смельчаков</div>
+              <div class="art-sub">Оружие найдёшь в руинах</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BedWars & SkyWars -->
+    <div class="game-modes-wrapper">
+      <div class="container dual-mode">
+        <div id="bedwars" class="mode-card mode-bw">
+          <div class="mode-card-icon">🛏️⚔️</div>
+          <h3>BedWars</h3>
+          <p>Классическая битва кровать-на-кровать. Защищай свою кровать, улучшай генераторы ресурсов, покупай экипировку и уничтожай команды противников. Тактические сражения и командный пвп.</p>
+          <div class="mode-features">
+            <span>✅ Карты 2v2, 3v3, 4v4</span>
+            <span>✅ Улучшения & ловушки</span>
+            <span>✅ Ранги и косметика</span>
+          </div>
+          <a href="#connect" class="btn btn-outline">Играть сейчас</a>
+        </div>
+        <div id="skywars" class="mode-card mode-sw">
+          <div class="mode-card-icon">🌌🗡️</div>
+          <h3>SkyWars</h3>
+          <p>Сражайтесь на парящих островах в небе! Быстрые схватки, сундуки с лутом, уникальные киты и невероятные моменты. Собери лут, столкни врага в пустоту и стань чемпионом небес!</p>
+          <div class="mode-features">
+            <span>✅ Одиночные и командные</span>
+            <span>✅ Кит-классы</span>
+            <span>✅ Рейтинговые сезоны</span>
+          </div>
+          <a href="#connect" class="btn btn-outline">Играть сейчас</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- НОВАЯ СЕКЦИЯ: ПРИВИЛЕГИИ / МАГАЗИН -->
+    <section id="privileges" class="privileges-section">
+      <div class="container">
+        <h2 class="section-title">💎 Купить привилегию 💎</h2>
+        <p class="privileges-subtitle">Выбери свой путь в Зоне. Привилегии делают игру комфортнее, но не нарушают баланс — только честные бонусы для настоящих выживших.</p>
+        <div class="pricing-grid">
+          <!-- Карточка привилегии 1: Сталкер -->
+          <div class="price-card">
+            <div class="price-badge">✦ ПОПУЛЯРНО ✦</div>
+            <h3>Креатив</h3>
+            <div class="price-value">90 ₽<span>/навсегда</span></div>
+            <ul class="price-features">
+              <li>✅ Доступ к креативу (творческому режиму)</li>
+              <li>✅ Режим Бога</li>
+              <li>✅ Телепорт Без заявок</li>
+              <li>✅ Полный доступ к WorldEdit</li>
+            </ul>
+            <button class="btn btn-primary buy-btn" data-privilege="Сталкер">Купить привилегию</button>
+          </div>
+
+          <!-- Карточка привилегии 2: Бывалый -->
+          <div class="price-card popular">
+            <div class="popular-tag">🔥 САМЫЙ ВЫБОР 🔥</div>
+            <h3>Хелпер</h3>
+            <div class="price-value">150 ₽<span>/навсегда</span></div>
+            <ul class="price-features">
+              <li>✅ ban, banip, unban, unbanip, mute</li>
+            </ul>
+            <button class="btn btn-primary buy-btn" data-privilege="Бывалый">Купить привилегию</button>
+          </div>
+            <button class="btn btn-primary buy-btn" data-privilege="Легенда Зоны">Купить привилегию</button>
+          </div>
+        </div>
+        <div class="donate-notice">
+          ⚡ Все привилегии выдаются человеком после оплаты.Оплата происходит через Telegram/Max/Vk. Внутриигровой баланс не нарушен — нет неубиваемых бронь и имба-оружия.
+        </div>
+      </div>
+    </section>
+
+    <!-- Почему ToxicVanila -->
+    <section class="features-section">
+      <div class="container">
+        <h2 class="section-title">Преимущества сервера</h2>
+        <div class="features-grid">
+          <div class="feature-item">🚀 <strong>Стабильный тикрейт</strong> — 20 TPS без лагов</div>
+          <div class="feature-item">🛡️ <strong>Античит / Анти-лаги</strong> — сражения без читеров</div>
+          <div class="feature-item">🎨 <strong>Кастомные ресурспаки</strong> — оружие, звуки выстрелов, атмосфера сталкера</div>
+          <div class="feature-item">📢 <strong>Активные ивенты</strong> — рейды, квесты, сталкер-туры</div>
+          <div class="feature-item">💬 <strong>Дружное комьюнити</strong> — Discord с поддержкой 24/7</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как подключиться -->
+    <section id="connect" class="connect-section">
+      <div class="container connect-block">
+        <div class="connect-text">
+          <h2>Присоединяйся к Зоне прямо сейчас</h2>
+          <p>Версия Minecraft: <strong>1.20.4 - 26.1.2</strong> (Java Edition). Никаких модов — заходи и играй!</p>
+          <div class="ip-large-group">
+            <div class="ip-large">mc.toxicvanila.ru</div>
+            <button id="copyIpBtnBig" class="btn-copy-ip">Скопировать IP</button>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social">Discord сервер</a>
+            <a href="#" class="social">VK группа</a>
+            <a href="#" class="social">Telegram канал</a>
+          </div>
+          <div class="ai-badge">✨ Сайт сгенерирован AI DeepSeek ✨</div>
+        </div>
+        <div class="connect-dec"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-flex">
+        <div class="footer-copy">© 2026 ToxicVanila — сервер Minecraft с душой «Зоны». Все права на контент защищены.</div>
+        <div class="footer-tag">☢️ Помните: здесь каждый выстрел — история ☢️</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Копирование IP
+      const copyButtons = [document.getElementById('copyIpBtn'), document.getElementById('copyIpBtnBig')];
+      const ipText = 'mc.toxicvanila.ru';
+      
+      function copyToClipboard(text, btnElement) {
+        navigator.clipboard.writeText(text).then(() => {
+          const originalText = btnElement.innerHTML;
+          btnElement.innerHTML = '✅ Готово!';
+          setTimeout(() => {
+            btnElement.innerHTML = originalText;
+          }, 1800);
+        }).catch(() => {
+          alert('Не удалось скопировать, скопируйте вручную: ' + text);
+        });
+      }
+      
+      copyButtons.forEach(btn => {
+        if(btn) {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            copyToClipboard(ipText, btn);
+          });
+        }
+      });
+      
+      // Плавная прокрутка для якорных ссылок
+      const allLinks = document.querySelectorAll('a[href^="#"]');
+      allLinks.forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if(href === "#" || href === "") return;
+          const targetElem = document.querySelector(href);
+          if(targetElem) {
+            e.preventDefault();
+            targetElem.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
